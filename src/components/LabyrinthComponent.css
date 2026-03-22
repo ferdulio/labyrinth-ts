@@ -1,0 +1,9 @@
+.labyrinth {
+    display: flex;
+    flex-direction: column;
+}
+
+.labyrinth-row {
+    display: flex;
+    flex-direction: row;
+}

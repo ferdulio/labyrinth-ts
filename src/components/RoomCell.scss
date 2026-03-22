@@ -1,0 +1,41 @@
+.room-cell {
+    $color-wall-ne: #eee;
+    $color-wall-sw: #eee;
+    width: 1em;
+    height: 1em;
+    background: #124;
+    border: none;
+    box-sizing: border-box;
+
+    &.n-blocked {
+        border-top: 1px solid $color-wall-ne;
+    }
+    &.e-blocked {
+        border-right: 1px solid $color-wall-ne;
+    }
+    &.s-blocked {
+        border-bottom: 1px solid $color-wall-sw;
+    }
+    &.w-blocked {
+        border-left: 1px solid $color-wall-sw;
+    }
+
+    &.marked {
+        background: #666; 
+    }
+    &.visited {
+        background: #146; 
+    }
+    &.used {
+        background: #38a; 
+    }
+
+    &.start {
+        background: rgb(51, 221, 116);
+    }
+    &.end {
+        background: rgb(221, 76, 51);
+    }
+
+}
+
