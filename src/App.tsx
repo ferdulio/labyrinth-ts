@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import LabyrinthComponent from './components/LabyrinthComponent'
 import { Labyrinth } from './labyrinth/Labyrinth'
-import IterativeGenerator from './labyrinth/IterativeGenerator'
+// import IterativeGenerator from './labyrinth/IterativeGenerator'
 import LoopErasedRandomWalkGenerator from './labyrinth/LoopErasedRandomWalkGenerator'
 
 function App() {
-  const labyrinth = useMemo(() => new Labyrinth(30, 30), [])
+  const labyrinth = useMemo(() => new Labyrinth(50, 50), [])
   const iterativeGenerator = useMemo(() => new LoopErasedRandomWalkGenerator(), [])
+  // const iterativeGenerator = useMemo(() => new IterativeGenerator(), [])
 
   const [_, setTick] = useState(0);
 
@@ -32,7 +33,7 @@ function App() {
     iterativeGenerator.initialize(labyrinth);
 
     let iterations = 0;
-    const interval = setInterval(generateWay, 5);
+    const interval = setInterval(generateWay, 1);
 
     return () => { clearInterval(interval); }
   }, [labyrinth]);
