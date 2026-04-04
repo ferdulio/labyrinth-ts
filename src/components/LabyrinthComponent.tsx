@@ -1,17 +1,17 @@
 "use no memo"
 import { type ReactNode } from "react";
 import "./LabyrinthComponent.css";
-import type { Labyrinth } from "../labyrinth/Labyrinth";
 import RoomRow from "./RoomRow";
+import type LabyrinthRender from "../labyrinth/LabyrinthRender";
 
 interface Params {
-    labyrinth: Labyrinth;
+    labyrinthRender: LabyrinthRender;
 }
 
-function LabyrinthComponent({labyrinth}: Params) {
+function LabyrinthComponent({labyrinthRender}: Params) {
     function generateRows(): ReactNode[] {
-        return labyrinth.rooms.map((roomRow, i) => (
-            <RoomRow styles={roomRow.map(room => labyrinth.getCssStyles(room.x, room.y))} key={`roow-(${i})`}/>
+        return labyrinthRender.rows.map((roomRow, i) => (
+            <RoomRow styles={roomRow} key={`roow-(${i})`}/>
         ))
     }
 

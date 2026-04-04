@@ -1,9 +1,9 @@
-import type { ILabyrinthGenerator } from "./ILabyrinthGenerator";
+import type { IIterativeAlgorithm } from "./IIterativeAlgorithm";
 import type { Labyrinth } from "./Labyrinth";
 import Rnd from "./Rnd";
 import type { Room } from "./Room";
 
-export default class LoopErasedRandomWalkGenerator implements ILabyrinthGenerator {
+export default class LoopErasedRandomWalkGenerator implements IIterativeAlgorithm {
     public static readonly MaxFirstWalkLength = 25;
     private _labyrinth?: Labyrinth;
     private _availableRooms?: Room[];
@@ -13,6 +13,8 @@ export default class LoopErasedRandomWalkGenerator implements ILabyrinthGenerato
     public isInitialized: boolean = false;
     public hasFinished: boolean = false;
 
+    algorithmName: string = "Loop Erased Random Walk Maze Generator";
+
     initialize(labyrinth: Labyrinth): void {
         this._labyrinth = labyrinth;
 
@@ -21,10 +23,6 @@ export default class LoopErasedRandomWalkGenerator implements ILabyrinthGenerato
             for (const room of roomRow) {
                 this._availableRooms.push(room);
             }
-        }
-
-        if (this._availableRooms.length != this._labyrinth.width * this._labyrinth.height) {
-            throw new Error("I fucked up...");
         }
 
         // we start the algorith by looking for a path between 2 random points

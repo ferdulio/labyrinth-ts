@@ -2,47 +2,58 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import LabyrinthComponent from './components/LabyrinthComponent'
 import { Labyrinth } from './labyrinth/Labyrinth'
-// import IterativeGenerator from './labyrinth/IterativeGenerator'
-import LoopErasedRandomWalkGenerator from './labyrinth/LoopErasedRandomWalkGenerator'
+import IterativeGenerator from './labyrinth/IterativeGenerator'
+// import LoopErasedRandomWalkGenerator from './labyrinth/LoopErasedRandomWalkGenerator'
+import ActionsPanel from './components/ActionsPanel'
+import type { IIterativeAlgorithm } from './labyrinth/IIterativeAlgorithm'
+import LabyrinthRender from './labyrinth/LabyrinthRender'
+import { Center, Flex } from '@chakra-ui/react'
 
 function App() {
-  const labyrinth = useMemo(() => new Labyrinth(50, 50), [])
-  const iterativeGenerator = useMemo(() => new LoopErasedRandomWalkGenerator(), [])
-  // const iterativeGenerator = useMemo(() => new IterativeGenerator(), [])
-
-  const [_, setTick] = useState(0);
+  const [labyrinth, setLabyrinth] = useState(() => new Labyrinth(10, 10));
+  const [labyrinthRender, setLabyrinthRender] = useState<LabyrinthRender | null>(null);
+  // const iterativeGenerator = useMemo(() => new LoopErasedRandomWalkGenerator(), []);
+  const [algorithm, setAlgorithm] = useState<IIterativeAlgorithm | null>(() => new IterativeGenerator());
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    const generateWay = () => {
+    const runIteration = () => {
       setTick(t => {
-        return t + 1
+        return t + 1;
       });
-
-      iterations++;
-
-      iterativeGenerator.iteration();
-
-      if (iterativeGenerator.hasFinished) {
-        console.log(`removing interval: ticks=${iterations}`);
-        clearInterval(interval);
-      } else {
-        console.log("iteration done")
-      }
     }
-    
-    iterativeGenerator.initialize(labyrinth);
 
-    let iterations = 0;
-    const interval = setInterval(generateWay, 1);
+    const interval = setInterval(runIteration, 100);
+    return () => { 
+      clearInterval(interval); 
+    }
+  }, []);
 
-    return () => { clearInterval(interval); }
-  }, [labyrinth]);
+  useEffect(() => {
+      if (algorithm === null) {
+        return;
+      } else if (!algorithm.isInitialized) {
+        algorithm.initialize(labyrinth);
+      }
+
+      algorithm.iteration();
+      setLabyrinthRender(new LabyrinthRender(labyrinth));
+
+      if (algorithm.hasFinished) {
+        setAlgorithm(null);
+      }
+  }, [tick]);
 
   return (
     <>
-      <section id="center">
-        <LabyrinthComponent labyrinth={labyrinth} />
-      </section>
+      <Center maxWidth='1200px' height='100%' paddingTop='100px'>
+        {
+          labyrinthRender ? <LabyrinthComponent labyrinthRender={labyrinthRender} /> : null
+        }
+        
+      </Center>
+
+      <ActionsPanel currentAlgorithmName={algorithm?.algorithmName}/>
     </>
   )
 }

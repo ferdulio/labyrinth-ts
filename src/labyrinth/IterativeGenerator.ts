@@ -1,15 +1,17 @@
 import Stack from "../data/Stack";
-import type { ILabyrinthGenerator } from "./ILabyrinthGenerator";
+import type { IIterativeAlgorithm } from "./IIterativeAlgorithm";
 import type { Labyrinth } from "./Labyrinth";
 import Rnd from "./Rnd";
 import { type Room } from "./Room";
 
-export default class IterativeGenerator implements ILabyrinthGenerator {
+export default class IterativeGenerator implements IIterativeAlgorithm {
     private _exporingStack?: Stack<Room> = undefined;
     private _labyrinth?: Labyrinth;
     
     public hasFinished: boolean = false;
     public isInitialized: boolean = false;
+
+    algorithmName: string = "Iterative Maze Generator";
 
     constructor() {
     }
